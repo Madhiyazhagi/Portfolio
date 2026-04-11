@@ -1,0 +1,858 @@
+/* ================= GLOBAL STYLES ================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ================= NAVBAR ================= */
+/* ================= NAVBAR (Ultra Pro Level) ================= */
+.navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 10, 10, 0.4); /* more transparent for hero blend */
+    backdrop-filter: blur(15px) saturate(180%);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(0, 247, 255, 0.2); /* subtle neon border */
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+/* Shrink navbar on scroll */
+.navbar.shrink {
+    padding: 10px 50px;
+    background: rgba(10, 10, 10, 0.7);
+    border-bottom: 1px solid rgba(0, 247, 255, 0.5);
+}
+
+/* Logo with glow */
+.navbar .logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #00f7ff;
+    text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff50;
+    transition: 0.3s;
+}
+
+.navbar .logo:hover {
+    text-shadow: 0 0 20px #00f7ff, 0 0 40px #00f7ff70;
+}
+
+/* Navbar links */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+    transition: 0.3s;
+}
+
+/* Neon underline hover effect */
+.nav-links li a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background: #00f7ff;
+    box-shadow: 0 0 8px #00f7ff, 0 0 15px #00f7ff50;
+    transition: width 0.4s ease;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+.nav-links li a:hover {
+    color: #00f7ff;
+    text-shadow: 0 0 5px #00f7ff, 0 0 15px #00f7ff40;
+}
+
+/* Responsive - collapse into burger menu (optional) */
+@media (max-width: 900px) {
+    .navbar {
+        padding: 10px 30px;
+    }
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+    margin-right: 10px;
+}
+
+.primary-btn {
+    background: #00f7ff;
+    color: black;
+    box-shadow: 0 0 15px #00f7ff;
+}
+
+.primary-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #00f7ff;
+}
+
+.secondary-btn {
+    border: 2px solid #00f7ff;
+    color: #00f7ff;
+}
+
+.secondary-btn:hover {
+    background: #00f7ff;
+    color: black;
+}
+
+/* ================= HERO SECTION ================= */
+/* ================= HERO SECTION ================= */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding-top: 80px;
+    background: linear-gradient(135deg, #0a0a0a 0%, #111111 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hero container layout */
+.hero-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    z-index: 2;
+}
+
+/* ================= HERO TEXT ================= */
+.hero-content {
+    max-width: 600px;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.hero-content .highlight {
+    color: #00f7ff;
+    position: relative;
+}
+
+/* Typing animation */
+.typing {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #00f7ff;
+    border-right: 3px solid #00f7ff;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 3s steps(30, end) forwards, blink 0.7s infinite step-end alternate;
+    margin: 10px 0;
+}
+
+/* Subtitle/tagline */
+.hero-content .tagline {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+/* Hero bullet points */
+.hero-bullets {
+    margin: 20px 0;
+    padding-left: 25px;
+    list-style: none;
+}
+
+.hero-bullets li {
+    position: relative;
+    color: #00f7ff;
+    font-weight: 500;
+    margin-bottom: 12px;
+    padding-left: 25px;
+    transition: 0.3s;
+}
+
+.hero-bullets li::before {
+    content: "✔";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #00f7ff;
+    font-size: 1rem;
+}
+
+/* Buttons */
+.hero-buttons {
+    margin-top: 20px;
+}
+
+.hero-buttons .btn {
+    margin-right: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.primary-btn {
+    background: #00f7ff;
+    color: #000;
+    box-shadow: 0 0 15px #00f7ff;
+}
+
+.primary-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px #00f7ff;
+}
+
+.secondary-btn {
+    border: 2px solid #00f7ff;
+    color: #00f7ff;
+}
+
+.secondary-btn:hover {
+    background: #00f7ff;
+    color: #000;
+}
+
+/* ================= HERO IMAGE DIAMOND ================= */
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px; /* For 3D hover effect */
+}
+
+.diamond-frame {
+    width: 250px;
+    height: 250px;
+    transform: rotate(45deg);
+    overflow: hidden;
+    border: 4px solid #00f7ff;
+    box-shadow: 0 0 30px rgba(0, 247, 255, 0.7), 0 0 60px rgba(0, 247, 255, 0.3);
+    transition: 0.5s ease;
+}
+
+.diamond-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(-45deg) scale(1.2);
+    transition: transform 0.5s ease;
+}
+
+.diamond-frame:hover {
+    transform: rotate(45deg) scale(1.05);
+    box-shadow: 0 0 60px rgba(0, 247, 255, 1), 0 0 100px rgba(0, 247, 255, 0.5);
+}
+
+.diamond-frame:hover img {
+    transform: rotate(-45deg) scale(1.25) translateY(-5px);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(50px);}
+    100% { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .diamond-frame {
+        margin-bottom: 20px;
+    }
+}
+
+/* ================= ABOUT SECTION ================= */
+/* ================= ABOUT SECTION CARDS ================= */
+.about {
+    padding: 100px 50px;
+    background: #0a0a0a;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+.about h2 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #00f7ff;
+    text-align: center;
+    margin-bottom: 60px;
+    text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff30;
+    animation: fadeInDown 1s ease forwards;
+}
+
+/* About Cards Container */
+.about .container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Individual Card */
+.about .container p {
+    background: rgba(0, 247, 255, 0.05);
+    border-left: 4px solid #00f7ff;
+    padding: 25px 30px;
+    border-radius: 15px;
+    color: #ccc;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 15px rgba(0, 247, 255, 0.05);
+    backdrop-filter: blur(5px);
+    cursor: default;
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* Hover effect */
+.about .container p:hover {
+    box-shadow: 0 0 25px rgba(0, 247, 255, 0.6), 0 0 50px rgba(0, 247, 255, 0.3);
+    border-left-color: #00f7ff;
+    color: #fff;
+    transform: translateY(-5px);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px);}
+    100% { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-30px);}
+    100% { opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .about {
+        padding: 80px 20px;
+    }
+    .about h2 {
+        font-size: 2.2rem;
+    }
+    .about .container p {
+        font-size: 1rem;
+        padding: 20px;
+    }
+}
+
+/* ================= SKILLS SECTION ================= */
+.skills {
+    padding: 100px 50px;
+    background: #0a0a0a;
+    font-family: 'Poppins', sans-serif;
+}
+
+.skills h2 {
+    font-size: 2.8rem;
+    color: #00f7ff;
+    margin-bottom: 50px;
+    text-align: center;
+    text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff30;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.skills-container {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.skill-card {
+    flex: 1 1 300px;
+    background: linear-gradient(145deg, #0a0a0a, #111);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #00f7ff40, 0 0 30px #00f7ff20 inset;
+    transition: all 0.4s ease;
+    cursor: default;
+    animation: fadeInUp 1s ease forwards;
+    position: relative;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 0 45px #00f7ff80, 0 0 70px #00f7ff40 inset;
+}
+
+.skill-card h3 {
+    margin-bottom: 15px;
+    color: #00f7ff;
+    font-size: 1.5rem;
+}
+
+/* Add icons before li */
+.skill-card ul li {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #ccc;
+    position: relative;
+    padding-left: 25px;
+}
+
+.skill-card ul li::before {
+    content: "💻";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 1.1rem;
+}
+
+
+/* ================= PROJECTS SECTION ================= */
+.projects {
+    padding: 100px 50px;
+    background: #0a0a0a;
+}
+
+.projects h2 {
+    font-size: 2.8rem;
+    color: #00f7ff;
+    margin-bottom: 50px;
+    text-align: center;
+    text-shadow: 0 0 10px #00f7ff, 0 0 20px #00f7ff30;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.project-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.project-card {
+    flex: 1 1 300px;
+    background: rgba(0,0,0,0.7);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px #00f7ff40, 0 0 30px #00f7ff20 inset;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.project-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 0 45px #00f7ff80, 0 0 70px #00f7ff40 inset;
+}
+
+.project-card h3 {
+    color: #00f7ff;
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+}
+
+.project-card p {
+    margin-bottom: 12px;
+    color: #ccc;
+    font-size: 1.1rem;
+}
+
+.project-card a {
+    text-decoration: none;
+    color: #00f7ff;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.project-card a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px #00f7ff, 0 0 25px #00f7ff50;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px);}
+    100% { opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-30px);}
+    100% { opacity: 1; transform: translateY(0);}
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .skills-container,
+    .project-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .skill-card,
+    .project-card {
+        width: 90%;
+    }
+}
+/* ================= CERTIFICATIONS ================= */
+/* ================= CERTIFICATIONS ================= */
+.certifications {
+    padding: 100px 50px;
+    background: #0a0a0a;
+    font-family: 'Poppins', sans-serif;
+}
+
+.certifications h2 {
+    font-size: 2.8rem;
+    color: #00f7ff;
+    text-align: center;
+    margin-bottom: 50px;
+    text-shadow: 0 0 10px #00f7ff, 0 0 25px #00f7ff50;
+}
+
+.cert-card {
+    background: linear-gradient(135deg, #111, #0a0a0a);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00f7ff40, 0 0 50px #00f7ff20 inset;
+    margin-bottom: 30px;
+    transition: all 0.4s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 50px #00f7ff70, 0 0 80px #00f7ff40 inset;
+}
+
+.cert-card h3 {
+    color: #00f7ff;
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+    text-shadow: 0 0 8px #00f7ff;
+}
+
+.cert-card h3::before {
+    content: "🎓 ";
+    font-size: 1.6rem;
+    margin-right: 8px;
+}
+
+.cert-card p {
+    color: #ccc;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+/* ================= ACHIEVEMENTS ================= */
+.achievements {
+    padding: 100px 50px;
+    background: #0a0a0a;
+}
+
+.achievements h2 {
+    font-size: 2.8rem;
+    color: #00f7ff;
+    text-align: center;
+    margin-bottom: 50px;
+    text-shadow: 0 0 10px #00f7ff, 0 0 25px #00f7ff50;
+}
+
+.achievement-card {
+    background: linear-gradient(145deg, #111, #0a0a0a);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00f7ff40, 0 0 50px #00f7ff20 inset;
+    margin-bottom: 30px;
+    transition: all 0.4s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 50px #00f7ff70, 0 0 80px #00f7ff40 inset;
+}
+
+.achievement-card h3 {
+    color: #00f7ff;
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+    text-shadow: 0 0 8px #00f7ff;
+}
+
+.achievement-card h3::before {
+    content: "🏆 ";
+    font-size: 1.6rem;
+    margin-right: 8px;
+}
+
+/* For special achievements like NCC or medals */
+.achievement-card.special h3::before {
+    content: "🎖️ ";
+    font-size: 1.6rem;
+    margin-right: 8px;
+}
+
+.achievement-card p {
+    color: #ccc;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.achievement-card ul {
+    list-style: disc;
+    padding-left: 20px;
+    color: #ccc;
+}
+
+.achievement-card ul li {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .certifications, .achievements {
+        padding: 80px 20px;
+    }
+}
+/* ================= SERVICES ================= */
+/* ================= SERVICES ================= */
+.services {
+    padding: 100px 50px;
+    background: #0a0a0a;
+    font-family: 'Poppins', sans-serif;
+}
+
+.services h2 {
+    font-size: 2.8rem;
+    color: #00f7ff;
+    text-align: center;
+    margin-bottom: 50px;
+    text-shadow: 0 0 10px #00f7ff, 0 0 25px #00f7ff50;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    justify-items: center;
+}
+
+.service-card {
+    background: linear-gradient(135deg, #111, #0a0a0a);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00f7ff40, 0 0 50px #00f7ff20 inset;
+    text-align: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 0 50px #00f7ff70, 0 0 80px #00f7ff40 inset;
+}
+
+.service-card h3 {
+    color: #00f7ff;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 8px #00f7ff;
+}
+
+/* Optional: Add emoji icons to services headings */
+.service-card h3::before {
+    content: "🌐 "; /* change emoji per service if needed */
+    margin-right: 8px;
+    font-size: 1.6rem;
+}
+
+.service-card p {
+    color: #ccc;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .services {
+        padding: 80px 20px;
+    }
+    .service-card {
+        padding: 20px;
+    }
+}
+/* ================= CONTACT CARD ================= */
+.contact {
+    padding: 100px 50px;
+    background: #0a0a0a;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+}
+
+.contact h2 {
+    font-size: 2.8rem;
+    color: #00f7ff;
+    margin-bottom: 50px;
+    text-shadow: 0 0 10px #00f7ff, 0 0 25px #00f7ff50;
+}
+
+/* Contact card container */
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #111, #0a0a0a);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #00f7ff40, 0 0 50px #00f7ff20 inset;
+    transition: all 0.4s ease;
+}
+
+.contact-info:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 50px #00f7ff70, 0 0 80px #00f7ff40 inset;
+}
+
+.contact-info p {
+    margin: 0;
+    line-height: 1.6;
+    color: #ccc;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.contact-info a {
+    color: #00f7ff;
+    text-decoration: none;
+    position: relative;
+    transition: 0.3s;
+}
+
+.contact-info a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -2px;
+    background: #00f7ff;
+    transition: 0.3s;
+}
+
+.contact-info a:hover::after {
+    width: 100%;
+}
+
+.contact-info p:hover {
+    color: #00f7ff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .contact {
+        padding: 80px 20px;
+    }
+    .contact-info {
+        font-size: 1.1rem;
+        gap: 15px;
+        padding: 25px;
+    }
+}
+/* ================= FOOTER ================= */
+.footer {
+    text-align: center;
+    padding: 20px 0;
+    background: #111;
+    color: #00f7ff;
+    margin-top: 40px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+    .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .skills-container,
+    .project-container,
+    .service-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .nav-links {
+        gap: 15px;
+    }
+}
+/* ================= FOOTER NEON PULSE ================= */
+@keyframes neonPulse {
+    0%, 100% {
+        text-shadow: 0 0 5px #00f7ff, 0 0 10px #00f7ff50, 0 0 20px #00f7ff30;
+        color: #00f7ff;
+    }
+    50% {
+        text-shadow: 0 0 15px #00f7ff, 0 0 30px #00f7ff70, 0 0 50px #00f7ff50;
+        color: #00f7ff;
+    }
+}
+
+.footer {
+    animation: neonPulse 2.5s infinite alternate;
+}
+
+.footer a {
+    animation: neonPulse 2.5s infinite alternate;
+}
